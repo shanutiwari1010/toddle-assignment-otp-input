@@ -10,10 +10,9 @@ const OtpInput = (props) => {
   );
 
   const handleChange = (e, index) => {
-    const val = e.target.value.replaceAll(/\D/g, "");
+    const val = e.target.value;
     const otpArray = value.split("");
 
-    
     while (otpArray.length < length) {
       otpArray.push("");
     }
@@ -35,13 +34,6 @@ const OtpInput = (props) => {
   };
 
   const handleKeyDown = (e, index) => {
-    const isDigitKey = /^\d$/.test(e.key);
-
-    if (e.key.length === 1 && !isDigitKey && e.key !== "Backspace") {
-      e.preventDefault();
-      return;
-    }
-
     if (e.key === "Backspace") {
       e.preventDefault();
       const otpArray = value.split("");
@@ -69,9 +61,6 @@ const OtpInput = (props) => {
           <input
             ref={(el) => (inputRef.current[index] = el)}
             type="text"
-            inputMode="numeric"
-            autoComplete="one-time-code"
-            pattern="\d*"
             value={value[index] || ""}
             maxLength={1}
             onKeyDown={(e) => handleKeyDown(e, index)}
