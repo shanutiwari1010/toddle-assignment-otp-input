@@ -1,0 +1,2 @@
+- input otp in number only
+- button variant
